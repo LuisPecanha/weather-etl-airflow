@@ -1,0 +1,26 @@
+# Ignore Python cache files and folders
+__pycache__/
+*.py[cod]
+*.cpython-*.pyc
+
+# Ignore virtual environment
+airflow_env/
+
+# Ignore environment variables
+.env
+configs/openweather.yaml
+
+# Ignore data and db contents, but keep the folders
+data/*
+!data/.gitkeep
+
+db/*
+!db/.gitkeep
+
+# If you want to ensure the empty folders remain in Git, create empty .gitkeep files inside `data/` and `db/`
+
+# Ignore log files if any
+*.log
+
+# Ignore macOS hidden files
+.DS_Store
