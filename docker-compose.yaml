@@ -18,6 +18,8 @@ services:
     depends_on:
       - postgres
       - airflow-scheduler
+    env_file:
+      - .env
     environment:
       &airflow-common-env
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
@@ -39,6 +41,8 @@ services:
     restart: unless-stopped
     depends_on:
       - postgres
+    env_file:
+      - .env
     environment:
       <<: *airflow-common-env
     volumes:
@@ -55,6 +59,8 @@ services:
       airflow users create --username admin --password admin --firstname admin --lastname user --role Admin --email admin@example.com &&
       pip install -r /requirements.txt
       "
+    env_file:
+      - .env
     environment:
       <<: *airflow-common-env
     depends_on:
