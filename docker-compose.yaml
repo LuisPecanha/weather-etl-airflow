@@ -22,15 +22,18 @@ services:
       - .env
     environment:
       &airflow-common-env
+      PYTHONPATH: /opt/airflow/src
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__CORE__FERNET_KEY: ''
       AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'false'
       AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
     volumes:
-      - ./dags:/opt/airflow/dags
+      - ./src/dags:/opt/airflow/dags
+      - ./src:/opt/airflow/src
       - ./data:/opt/airflow/data
       - ./db:/opt/airflow/db
+      - ./configs:/opt/airflow/configs
       - ./requirements.txt:/requirements.txt
     ports:
       - "8080:8080"
@@ -45,10 +48,13 @@ services:
       - .env
     environment:
       <<: *airflow-common-env
+      PYTHONPATH: /opt/airflow/src
     volumes:
-      - ./dags:/opt/airflow/dags
+      - ./src/dags:/opt/airflow/dags
+      - ./src:/opt/airflow/src
       - ./data:/opt/airflow/data
       - ./db:/opt/airflow/db
+      - ./configs:/opt/airflow/configs
       - ./requirements.txt:/requirements.txt
 
   airflow-init:
@@ -63,12 +69,15 @@ services:
       - .env
     environment:
       <<: *airflow-common-env
+      PYTHONPATH: /opt/airflow/src
     depends_on:
       - postgres
     volumes:
-      - ./dags:/opt/airflow/dags
+      - ./src/dags:/opt/airflow/dags
+      - ./src:/opt/airflow/src
       - ./data:/opt/airflow/data
       - ./db:/opt/airflow/db
+      - ./configs:/opt/airflow/configs
       - ./requirements.txt:/requirements.txt
 
 volumes:
